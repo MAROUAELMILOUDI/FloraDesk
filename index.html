@@ -4,21 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <title>FloraDesk</title>
 </head>
-<body class="bg-[#FFF8CF] min-h-screen flex flex-col">
+<body class="bg-[#76C457] min-h-screen flex flex-col">
     <header class="bg-white">
         <div class="border-b border-[#FBF9CA]">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3">
                 <img src="./img/FloraDesk Plant Dashboard Logo.webp" alt="FloraDesk Plant Dashboard Logo" class="h-14 sm:h-20 w-auto object-contain">
-                <a href="admin.html" class="shrink-0 bg-[#76C457]/60 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457] transition">
+                <a href="admin.html" class="shrink-0 bg-[#76C457] border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457]/30 transition">
                     + Add a plant
                 </a> 
             </div> 
         </div>
     </header>
-    <script src=""></script>
-    
+
+    <main class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
+        <section class="w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
+                    <i class="fa-solid fa-leaf text-2xl text-green-700" aria-hidden="true"></i>
+                    <div>
+                        <p class="text-sm text-gray-500">References</p>
+                        <p id="references" class="text-3xl font-bold">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
+                    <i class="fa-solid fa-boxes-stacked text-2xl text-amber-900" aria-hidden="true"></i>
+                    <div>
+                        <p class="text-sm text-gray-500">Total Quantity</p>
+                        <p id="totalQuantity" class="text-3xl font-bold">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
+                    <i class="fa-solid text-2xl fa-money-bill-wave text-green-600" aria-hidden="true"></i>
+                    <div>
+                        <p class="text-sm text-gray-500">Total Value</p>
+                        <p id="totalValue" class="text-3xl font-bold">0 DH</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full">
+            <input type="text" placeholder="search" class="border">
+            <select name="category" id="category">
+                <option value="all">All categories</option>
+                <option value="indoor">Indoor plant</option>
+                <option value="herb">Aromatic (or Herb)</option>
+                <option value="treeFruit">Fruit tree</option>
+                <option value="succu">Succulent</option>
+            </select>
+            <select name="tri" id="tri">
+                <option value="">Name A → Z</option>
+                <option value="">Name Z → A</option>
+                <option value="">Price: low to high</option>
+                <option value="">Price: high to low</option>
+                <option value="">Quantity: low to high</option>
+                <option value="">Quantity: high to low</option>
+            </select>
+        </section>
+    </main>
+    <script type="module" src="./js/cards.js"></script>
 </body>
 </html>

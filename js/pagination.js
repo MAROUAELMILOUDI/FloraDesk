@@ -12,7 +12,7 @@ export function renderPage(data, currentPage, perPage) {
     if (currentPage > 1) {
         const prevBtn = document.createElement("button");
         prevBtn.textContent = "previous";
-        prevBtn.className = "px-3 py-1.5 rounded-lg text-sm border bg-gray-900 border-gray-700 text-gray-300 hover:border-red-600";
+        prevBtn.className = "px-3 py-1.5 rounded-lg text-sm border bg-emerald-800 border-gray-700 text-gray-300 hover:border-yellow-300";
         prevBtn.addEventListener("click", () => afficherCards(data, currentPage - 1, perPage));
         pagination.appendChild(prevBtn);
     }
@@ -22,9 +22,9 @@ export function renderPage(data, currentPage, perPage) {
         const btn = document.createElement("button");
         btn.textContent = i;
         if (i === currentPage) {
-            btn.className = "px-3 py-1.5 rounded-lg text-sm border bg-red-600 border-red-600 text-white";
+            btn.className = "px-3 py-1.5 rounded-lg text-sm border bg-yellow-300 border-yellow-300 text-white";
         } else {
-            btn.className = "px-3 py-1.5 rounded-lg text-sm border bg-gray-900 border-gray-700 text-gray-300 hover:border-red-600";
+            btn.className = "px-3 py-1.5 rounded-lg text-sm border bg-emerald-800 border-gray-700 text-gray-300 hover:border-yellow-300";
         }
         btn.addEventListener("click", () => afficherCards(data, i, perPage));
         pagination.appendChild(btn);
@@ -34,7 +34,7 @@ export function renderPage(data, currentPage, perPage) {
     if (currentPage < totalPages) {
         const nextBtn = document.createElement("button");
         nextBtn.textContent = "next";
-        nextBtn.className = "px-3 py-1.5 rounded-lg text-sm border bg-gray-900 border-gray-700 text-gray-300 hover:border-red-600";
+        nextBtn.className = "px-3 py-1.5 rounded-lg text-sm border bg-emerald-800 border-gray-700 text-gray-300 hover:border-yellow-300";
         nextBtn.addEventListener("click", () => afficherCards(data, currentPage + 1, perPage));
         pagination.appendChild(nextBtn);
     }

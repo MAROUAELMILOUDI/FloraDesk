@@ -5,7 +5,7 @@ const plants = await initialiser();
 afficherCards(plants);
 
 
-export async function afficherCards(data, page = 1, perPage = 8) {
+export async function afficherCards(data, page = 1, perPage = 10) {
     const container = document.getElementById("cards-container");
     const pagination = document.getElementById("pagination");
     container.innerHTML = "";
@@ -22,17 +22,29 @@ export async function afficherCards(data, page = 1, perPage = 8) {
 
     pageData.forEach((plant) => {
         const card = document.createElement("div");
-        card.className = "relative bg-gray-900 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition duration-300 shadow-lg hover:shadow-red-700";
+        card.className = "bg-emerald-800 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition duration-300 shadow-lg hover:shadow-yellow-300";
         card.innerHTML = `
-            <img src="${plant.image}" alt="${plant.title}" class="w-full h-64 object-cover">
-            <button class="favoris absolute right-2 top-2 rounded-full bg-black/30 p-2 text-white hover:text-red-600" data-id="${plant.id}">
-                <i class="fa-regular fa-heart"></i>
-            </button>
+            <img src="${plant.image}" alt="${plant.name}" class="w-full h-64 object-cover">
             <div class="p-3">
-                <h3 class="font-bold text-sm">${plant.title}</h3>
-                <p class="text-gray-400 text-xs mt-2">
-                    ${plant.releaseYear} · ${plant.type}
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-sm text-white">${plant.name}</h3>
+                        <p class="text-gray-400 text-xs italic">${plant.scientificName}</p>
+                    </div>
+                    <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full whitespace-nowrap">${plant.category}</span>
+                </div>
+                <p class="text-gray-400 text-xs mt-2 flex items-center gap-3">
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-sun text-yellow-500"></i> ${plant.exposition} 
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-droplet text-blue-500"></i> ${plant.watering}
+                    </span>
                 </p>
+                <div class="flex items-center justify-between mt-3">
+                    <span class="font-bold text-sm text-white">${plant.price} MAD</span>
+                    <span class="text-xs text-gray-400">Stock : ${plant.quantity}</span>
+                </div>
             </div>
         `;
         container.appendChild(card)

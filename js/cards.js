@@ -1,8 +1,10 @@
 import { initialiser } from "./api.js";
 import { renderPage } from "./pagination.js";
+import { initControls } from "./recherche-filtre.js";
 
 const plants = await initialiser();
-afficherCards(plants);
+updateKPIs(plants);
+initControls(plants, afficherCards);
 
 
 export async function afficherCards(data, page = 1, perPage = 10) {
@@ -51,4 +53,13 @@ export async function afficherCards(data, page = 1, perPage = 10) {
     });
 
     renderPage(data, page, perPage);
+}
+
+
+function updateKPIs(plants) {
+    document.getElementById("references").textContent = plants.length;
+    document.getElementById("totalQuantity").textContent =
+        plants.reduce((sum, p) => sum + Number(p.quantity), 0);
+    document.getElementById("totalValue").textContent =
+        plants.reduce((sum, p) => sum + Number(p.price) * Number(p.quantity), 0) + " DH";
 }

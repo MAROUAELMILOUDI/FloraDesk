@@ -8,14 +8,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>FloraDesk</title>
 </head>
-<body class="bg-[#76C457] min-h-screen flex flex-col">
+<body class="bg-[#76C457] min-h-screen w-full flex flex-col">
     <header class="bg-white">
         <div class="border-b border-[#FBF9CA]">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3">
                 <img src="./img/FloraDesk Plant Dashboard Logo.webp" alt="FloraDesk Plant Dashboard Logo" class="h-14 sm:h-20 w-auto object-contain">
-                <a href="admin.html" class="shrink-0 bg-[#76C457] border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457]/30 transition">
-                    + Add a plant
-                </a> 
+                <div>
+                    <a href="admin.html" class="shrink-0 bg-[#76C457] border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457]/30 transition">
+                        + Add a plant
+                    </a> 
+                    <button class="shrink-0 bg-[#76C457] border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457]/30 transition">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </button>
+                </div>
             </div> 
         </div>
     </header>

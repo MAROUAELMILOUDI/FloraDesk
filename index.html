@@ -8,68 +8,74 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>FloraDesk</title>
 </head>
-<body class="bg-[#76C457] min-h-screen w-full flex flex-col">
-    <header class="bg-white">
-        <div class="border-b border-[#FBF9CA]">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3">
+<body class="bg-amber-50 font-serif text-gray-800">
+    <header class="bg-white border-b border-stone-200">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3" aria-label="Main navigation">
+            <a href="index.html" class="shrink-0">
                 <img src="./img/FloraDesk Plant Dashboard Logo.webp" alt="FloraDesk Plant Dashboard Logo" class="h-14 sm:h-20 w-auto object-contain">
-                <div>
-                    <a href="admin.html" class="shrink-0 bg-[#76C457] border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457]/30 transition">
-                        + Add a plant
-                    </a> 
-                    <button class="shrink-0 bg-[#76C457] border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white hover:bg-[#76C457]/30 transition">
-                        <i class="fa-solid fa-cloud-sun"></i>
-                    </button>
-                </div>
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="admin.html" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white transition">
+                    + Add a plant
+                </a> 
+                <button id="weather-btn" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white cursor-pointer active:scale-95 transition">
+                    <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                </button>
             </div> 
-        </div>
+        </nav>
     </header>
 
-    <main class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
+    <main class="mx-auto w-full flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6">
         <section class="w-full">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
                     <i class="fa-solid fa-leaf text-2xl text-green-700" aria-hidden="true"></i>
                     <div>
                         <p class="text-sm text-gray-500">References</p>
-                        <p id="references" class="text-3xl font-bold">0</p>
+                        <p id="references" class="text-3xl font-bold text-green-700">0</p>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
-                    <i class="fa-solid fa-boxes-stacked text-2xl text-amber-900" aria-hidden="true"></i>
+                    <i class="fa-solid fa-box text-2xl text-amber-900" aria-hidden="true"></i>
                     <div>
                         <p class="text-sm text-gray-500">Total Quantity</p>
-                        <p id="totalQuantity" class="text-3xl font-bold">0</p>
+                        <p id="totalQuantity" class="text-3xl font-bold text-green-700">0</p>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
-                    <i class="fa-solid text-2xl fa-money-bill-wave text-green-600" aria-hidden="true"></i>
+                    <i class="fa-solid fa-sack-dollar text-2xl text-yellow-600" aria-hidden="true"></i>
                     <div>
                         <p class="text-sm text-gray-500">Total Value</p>
-                        <p id="totalValue" class="text-3xl font-bold">0 DH</p>
+                        <p id="totalValue" class="text-3xl font-bold text-green-700">0 DH</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="w-full">
-            <input type="text" placeholder="search" class="border">
-            <select name="category" id="category">
+        <section class="grid gap-2 sm:grid-cols-3">
+            <input id="search" type="search" placeholder="search..." class="rounded-lg border border-gray-300 px-3 py-2">
+            <select id="filter-category" class="rounded-lg border border-gray-300 px-3 py-2">
                 <option value="all">All categories</option>
                 <option value="indoor">Indoor plant</option>
                 <option value="herb">Aromatic (or Herb)</option>
                 <option value="treeFruit">Fruit tree</option>
                 <option value="succu">Succulent</option>
             </select>
-            <select name="tri" id="tri">
-                <option value="">Name A → Z</option>
-                <option value="">Name Z → A</option>
-                <option value="">Price: low to high</option>
-                <option value="">Price: high to low</option>
-                <option value="">Quantity: low to high</option>
-                <option value="">Quantity: high to low</option>
+            <select id="sort" class="rounded-lg border border-gray-300 px-3 py-2">
+                <option value="names-asc">Name A → Z</option>
+                <option value="names-dsc">Name Z → A</option>
+                <option value="price-esc">Price: low to high</option>
+                <option value="price-dsc">Price: high to low</option>
+                <option value="quan-esc">Quantity: low to high</option>
+                <option value="quan-dsc">Quantity: high to low</option>
             </select>
         </section>
+        <section class="z-10 bg-[#EEF8CD] rounded-lg">
+            <div id="cards-container" class="mx-auto max-w-6xl px-6 pt-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+        </section>
+        <section class="w-full">
+            <div id="pagination" class="flex items-center justify-center gap-2 mt-6"></div>
+        </section> 
     </main>
     <script type="module" src="./js/cards.js"></script>
 </body>

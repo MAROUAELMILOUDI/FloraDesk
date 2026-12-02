@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>FloraDesk</title>
 </head>
-<body class="bg-amber-50 font-serif text-gray-800">
+<body class="bg-amber-50 shadow-black/30 font-serif text-gray-800">
     <header class="bg-white border-b border-stone-200">
         <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3" aria-label="Main navigation">
             <a href="index.html" class="shrink-0">
@@ -53,7 +53,7 @@
         </section>
 
         <section class="grid gap-2 sm:grid-cols-[3fr_1fr_1fr]">
-            <input id="search" type="search" placeholder="search..." class="rounded-lg border border-gray-300 px-3 py-4">
+            <input id="search" type="search" placeholder="search a plant..." class="rounded-lg border border-gray-300 px-3 py-4">
             <select id="filter-category" class="rounded-lg border border-gray-300 px-3 py-4">
                 <option value="all">All categories</option>
                 <option value="Plante d'intérieur">Indoor plant</option>
@@ -75,8 +75,26 @@
         </section>
         <section class="w-full">
             <div id="pagination" class="flex items-center justify-center gap-2 mt-6"></div>
-        </section> 
+        </section>
+        <div id="meteo-overlay" class="hidden fixed inset-0 z-40 bg-black/60"></div> 
+        <aside id="meteo-sidebar" class="fixed right-0 top-0 z-50 flex h-full w-96 max-w-full translate-x-full flex-col border-l border-yellow-300 bg-emerald-800 transition-transform duration-300">
+            <div class="flex items-center justify-between p-4 border-b border-white/20">
+                <h2 class="text-lg text-white">Weather</h2>
+                <button class="close-meteo text-2xl text-gray-400 hover:text-white">
+                    &times;
+                </button>
+            </div>
+            <input type="search" id="city" placeholder="search city..." class="m-4 rounded-lg border border-gray-300 px-3 py-2">
+            <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 m-4 min-h-[120px]">
+                <span class="text-4xl">⛅</span>
+                <div>
+                    <p class="text-xl text-gray-500">City's weather</p>
+                    <p id="totalQuantity" class="text-3xl font-bold text-green-700"></p>
+                </div>
+            </div>
+        </aside>
     </main>
     <script type="module" src="./js/cards.js"></script>
+    <script src="./js/meteo.js"></script>
 </body>
 </html>

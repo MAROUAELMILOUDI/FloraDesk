@@ -13,7 +13,9 @@ export async function afficherCards(data, page = 1, perPage = 10) {
     container.innerHTML = "";
     if (!data || data.length === 0) {
         container.innerHTML = `
-            <p class="text-red-500 text-center col-span-full">Nothing found!</p>
+            <div class="col-span-full rounded-xl border border-emerald-200 bg-white py-10 text-center shadow">
+                <p class="mt-3 text-lg font-semibold font-serif text-emerald-800">Nothing found!</p>
+            </div>
         `;
         pagination.innerHTML = "";
         return;

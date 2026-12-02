@@ -1,13 +1,13 @@
-const API_URL = "https://6b0d84a8895470b8a1606ae2.mockapi.io/api/v1/content";
 const STORAGE_KEY = "plants";
 
 async function chargeData() {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch("./data/plants.json");
         if (!response.ok) {
             throw new Error("Link introuvable!");
         }
-        const plants = await response.json();
+        const data = await response.json();
+        const plants = data.plants;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
         return plants;
     } catch (error) {

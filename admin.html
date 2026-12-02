@@ -22,68 +22,81 @@
     </header>
     <div class="px-4 py-10 text-white">
         <form id="plantForm" class="mx-auto max-w-7xl rounded-xl border border-emerald-800 bg-emerald-800 p-6">
-                <h2 class="text-lg font-bold">Add your plant</h2>
-                <p class="mb-4 border-b border-emerald-700 pb-4 text-xs text-slate-400">
-                    Fill in the details of the plant to add.
-                </p>
-                <div class="grid gap-4 sm:grid-cols-3">
-                    <div class="sm:col-span-2">
-                        <label class="mb-1 block text-xs font-semibold">Plant Name *</label>
-                        <input type="text" id="name" placeholder="Ex: Menth verte" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Scientific Name *</label>
-                        <input type="text" id="sci-name" placeholder="Ex: Mentha spicata" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Category *</label>
-                        <select id="plt-catego" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
-                            <option>Indoor plant</option>
-                            <option>Aromatic (or Herb)</option>
-                            <option>Fruit tree</option>
-                            <option>Succulent</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Exhibition *</label>
-                        <select id="exhibition" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
-                            <option>Full sun</option>
-                            <option>Partial shade</option>
-                            <option>Indirect light</option>
-                            <option>Shade</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Picture URL *</label>
-                        <input type="url" id="picture" required placeholder="https://..." class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
-                    </div>
+            <h2 class="text-lg font-bold">Add your plant</h2>
+            <p class="mb-4 border-b border-emerald-700 pb-4 text-xs text-slate-400">
+                Fill in the details of the plant to add.
+            </p>
+            <div class="grid gap-4 sm:grid-cols-3">
+                <div class="sm:col-span-2">
+                    <label class="mb-1 block text-xs font-semibold">Plant Name *</label>
+                    <input type="text" id="name" placeholder="Ex: Menth verte" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
                 </div>
-                <div class="mt-4 grid gap-4 sm:grid-cols-3">
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Watering *</label>
-                        <select id="watering" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
-                            <option>Low</option>
-                            <option>Moderate</option>
-                            <option>Frequent</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Quantity *</label>
-                        <input type="Number" id="quan" placeholder="Ex: 7" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-xs font-semibold">Unit price *</label>
-                        <input type="number" id="uni-price" placeholder="Ex: 19 DH" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
-                    </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Scientific Name *</label>
+                    <input type="text" id="sci-name" placeholder="Ex: Mentha spicata" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
                 </div>
-                <div class="mt-4 flex justify-end border-t border-emerald-700 pt-4">
-                    <button type="submit" id="submitBtn" class="rounded-md bg-yellow-300 px-4 py-2 text-sm font-semibold hover:bg-yellow-700">
-                        Add plant
-                    </button>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Category *</label>
+                    <select id="plt-catego" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
+                        <option>Indoor plant</option>
+                        <option>Aromatic (or Herb)</option>
+                        <option>Fruit tree</option>
+                        <option>Succulent</option>
+                    </select>
                 </div>
-            </form>
-        </div>
-    <script src=""></script>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Exhibition *</label>
+                    <select id="exhibition" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
+                        <option>Full sun</option>
+                        <option>Partial shade</option>
+                        <option>Indirect light</option>
+                        <option>Shade</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Picture URL *</label>
+                    <input type="url" id="picture" required placeholder="https://..." class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
+                </div>
+            </div>
+            <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Watering *</label>
+                    <select id="watering" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
+                        <option>Low</option>
+                        <option>Moderate</option>
+                        <option>Frequent</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Quantity *</label>
+                    <input type="Number" id="quan" placeholder="Ex: 7" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-semibold">Unit price *</label>
+                    <input type="number" id="uni-price" placeholder="Ex: 19 DH" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
+                </div>
+            </div>
+            <div class="mt-4 flex justify-end border-t border-emerald-700 pt-4">
+                <button type="submit" id="submitBtn" class="rounded-md bg-yellow-300 px-4 py-2 text-sm font-semibold hover:bg-yellow-700">
+                    Add plant
+                </button>
+            </div>
+        </form>
+    </div>
+    <p id="message" class="ml-28"></p>
+    <div id="table" class="hidden mx-auto max-w-7xl overflow-x-auto rounded-xl border border-emerald-800 bg-emerald-800 p-6 px-4 py-10">
+        <table id="plantsTable" class="w-full text-left text-sm">
+            <thead class="border-b border-emerald-800 text-xs uppercase text-yellow-300">
+                <tr>
+                    <th class="px-4 py-3 font-semibold">Plant Name</th>
+                    <th class="px-4 py-3 font-semibold">Scientific Name</th>
+                    <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-emerald-800"></tbody>
+        </table>
+    </div>
+    <script src="./admin.js/app.js"></script>
     
 </body>
 </html>

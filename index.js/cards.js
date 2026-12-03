@@ -54,7 +54,7 @@ export async function afficherCards(data, page = 1, perPage = 10) {
         if(isCritical(plant)){
             const badge = document.createElement("span");
             badge.textContent = "Critical stock";
-            badge.className = "ml-2 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white";
+            badge.className = "absolute top-2 right-2 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white";
             card.appendChild(badge)
         }
         container.appendChild(card)

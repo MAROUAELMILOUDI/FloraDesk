@@ -16,7 +16,8 @@
             </a>
             <div class="flex items-center gap-3">
                 <a href="admin.html" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white transition">
-                    + Add a plant
+                    <span class="hidden sm:inline">Add a plant</span>
+                    <span class="sm:hidden">+</span>
                 </a> 
                 <button id="weather-btn" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white cursor-pointer active:scale-95 transition">
                     <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
@@ -71,10 +72,10 @@
             </select>
         </section>
         <section>
-            <div id="cards-container" class="mx-auto max-w-8xl px-6 pt-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+            <div id="cards-container" class="mx-auto px-2 pt-4 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"></div>
         </section>
         <section class="w-full">
-            <div id="pagination" class="flex items-center justify-center gap-2 mt-6"></div>
+            <div id="pagination" class="flex flex-wrap items-center justify-center gap-2 mt-6"></div>
         </section>
         <div id="meteo-overlay" class="hidden fixed inset-0 z-40 bg-black/60"></div> 
         <aside id="meteo-sidebar" class="fixed right-0 top-0 z-50 flex h-full w-96 max-w-full translate-x-full flex-col border-l border-yellow-300 bg-emerald-800 transition-transform duration-300">
@@ -94,6 +95,16 @@
             </div>
         </aside>
     </main>
+
+    <footer class="mt-10 border-t border-stone-200 bg-white">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-gray-600 sm:flex-row sm:px-6">
+            <p>&copy; 2026 FloraDesk. All rights reserved.</p>
+            <nav class="flex items-center gap-4" aria-label="Footer navigation">
+                <a href="index.html" class="hover:text-emerald-800 transition">Home</a>
+                <a href="admin.html" class="hover:text-emerald-800 transition">Add a plant</a>
+            </nav>
+        </div>
+    </footer>
     <script type="module" src="./index.js/cards.js"></script>
     <script src="./index.js/meteo.js"></script>
 </body>

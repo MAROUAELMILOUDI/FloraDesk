@@ -39,7 +39,6 @@ async function searchWeather() {
     result.classList.add("hidden");
 
     try {
-        // 1. City name -> coordinates
         const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" + city + "&count=1";
         const geoResponse = await fetch(geoUrl);
         const geoData = await geoResponse.json();
@@ -53,7 +52,6 @@ async function searchWeather() {
         const longitude = place.longitude;
         const cityName = place.name;
 
-        // 2. Coordinates -> current weather
         const meteoUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude +
             "&longitude=" + longitude +
             "&current=temperature_2m,wind_speed_10m,precipitation";
@@ -64,7 +62,7 @@ async function searchWeather() {
         const wind = meteoData.current.wind_speed_10m;
         const rain = meteoData.current.precipitation;
 
-        // 3. Display
+        
         document.getElementById("weather-city").textContent = cityName;
         document.getElementById("weather-temp").textContent = temp + " °C";
         document.getElementById("weather-wind").textContent = "Wind: " + wind + " km/h";

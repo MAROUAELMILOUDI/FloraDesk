@@ -1,7 +1,9 @@
+import { initialiser, getPlants, addPlant, updatePlant, deletePlant, getPlantById } from "../js/api.js";
+
 const tbody = document.querySelector("#plantsTable tbody");
-const tableWrap = document.querySelector("table");
+const tableWrap = document.querySelector("#table");
 const form = document.querySelector("#plantForm");
-const name = document.querySelector("#name");
+const nameInput = document.querySelector("#name");
 const sciName = document.querySelector("#sci-name");
 const catego = document.querySelector("#plt-catego");
 const exhibition = document.querySelector("#exhibition");
@@ -18,12 +20,8 @@ let editId = null;
 async function loadPlants() {
     message.textContent = "loading...";
     try{
-        const res = await fetch("./data/plants.json");
-        if(!res.ok){
-            throw new Error(`Error ${res.status}`);  
-        }
-        const data = await res.json();
-        const plants = data.plants
+        await initialiser();
+        const plants = getPlants();
         tbody.innerHTML = "";
 
         for(const plant of plants){
@@ -31,15 +29,15 @@ async function loadPlants() {
             tr.dataset.id = plant.id;
             for (const value of [plant.name, plant.scientificName]) {
                 const td = document.createElement('td');
-                td.className = 'px-4 py-3';
+                td.className = 'px-4 py-3 text-white';
                 td.textContent = value;
                 tr.appendChild(td);
             }
             const actions = document.createElement('td');
             actions.className = 'px-4 py-3 text-right space-x-2';
             actions.innerHTML = `
-                <button class="edit bg-slate-600 px-3 py-1 rounded text-xs">Edit</button>
-                <button class="delete bg-red-600 px-3 py-1 rounded text-xs">Delete</button>
+                <button class="edit bg-amber-50 px-3 py-1 rounded text-xs">Edit</button>
+                <button class="delete bg-yellow-300 px-3 py-1 rounded text-xs">Delete</button>
             `;
             tr.appendChild(actions);
             tbody.appendChild(tr);
@@ -56,3 +54,73 @@ async function loadPlants() {
     }
 }
 loadPlants();
+
+
+async function savePlants(e) {
+    e.preventDefault();
+    const successText = editId ? "plant updated" : "plant added";
+    const plant = {
+        name: nameInput.value.trim(),
+        scientificName: sciName.value.trim(),
+        category: catego.value,
+        exposition: exhibition.value,
+        watering: watering.value,
+        quantity: Number(quan.value),
+        price: Number(uni.value),
+        image: pic.value
+    };
+
+    try{
+        if (editId) {
+            updatePlant(editId, plant);
+        } else {
+            addPlant(plant);
+        }
+        form.reset();
+        editId = null;
+        submit.textContent = "Add plant";
+        await loadPlants();
+        message.textContent = successText;
+    }
+    catch(err){
+        message.textContent = "Failed to save: " + err.message;
+    }
+}
+form.addEventListener("submit", savePlants);
+
+tbody.addEventListener('click', async (e) => {
+    const tr = e.target.closest('tr');
+    if (!tr) return;
+    const id = tr.dataset.id;
+
+    if (e.target.classList.contains('edit')) {
+        const plant = getPlantById(id);        
+        nameInput.value = plant.name || '';
+        sciName.value = plant.scientificName || ''; 
+        catego.value = plant.category || '';
+        exhibition.value = plant.exposition || '';
+        watering.value = plant.watering || '';
+        quan.value = plant.quantity || '';
+        uni.value = plant.price || '';
+        pic.value = plant.image || '';
+        editId = id;
+        submit.textContent = 'Save';
+        nameInput.focus();
+    }
+
+    if (e.target.classList.contains('delete')) {
+        if (!confirm('Delete this plant?')) return;
+        try {
+            deletePlant(id);           
+            if (id === editId) {
+                editId = null;
+                form.reset();
+                submit.textContent = 'Add plant';
+            }
+            await loadPlants();
+            message.textContent = 'plant deleted';
+        } catch (err) {
+            message.textContent = 'Failed to delete: ' + err.message;
+        }
+    }
+});

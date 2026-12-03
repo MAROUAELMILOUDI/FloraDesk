@@ -1,6 +1,7 @@
 const STORAGE_KEY = "plants";
 const JSON_URL = "./data/plants.json";
 
+
 export function getPlants() {
     try {
         const data = localStorage.getItem(STORAGE_KEY);
@@ -57,4 +58,8 @@ export function deletePlant(id) {
 
 export function getPlantById(id) {
     return getPlants().find(p => String(p.id) === String(id));
+}
+
+export function isCritical(plant){
+    return plant.quantity <= 5;
 }

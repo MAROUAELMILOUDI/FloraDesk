@@ -1,4 +1,4 @@
-import { initialiser, getPlants, addPlant, updatePlant, deletePlant, getPlantById } from "../js/api.js";
+import { initialiser, getPlants, addPlant, updatePlant, deletePlant, getPlantById, isCritical } from "../index.js/api.js";
 
 const tbody = document.querySelector("#plantsTable tbody");
 const tableWrap = document.querySelector("#table");
@@ -17,6 +17,36 @@ const message = document.querySelector("#message");
 
 let editId = null;
 
+const regexName = /^[A-Za-zÀ-ÿ' -]{5,20}$/;
+const regexNumber = /^\d+$/;
+const regexPrice = /^\d+([.,]\d{1,2})?$/;
+const regexUrl = /^$|^https?:\/\/\S+$/;
+
+
+function isForm(){
+    if(!regexName.test(nameInput.value.trim())){
+        message.textContent = "Invalid name (5 to 20 letters)";
+        return false;
+    }
+    if(!regexName.test(sciName.value.trim())){
+        message.textContent = "Invalid scientific name (5 to 20 letters)";
+        return false;
+    }
+    if(!regexNumber.test(quan.value)){
+        message.textContent = "Quantity must be a whole number";
+        return false;
+    }
+    if(!regexPrice.test(uni.value)){
+        message.textContent = "Invalid price";
+        return false;
+    }
+    if(!regexUrl.test(pic.value.trim())){
+        message.textContent = "Invalid image URL (or leave it empty)";
+        return false;
+    }
+    return true;
+}
+
 async function loadPlants() {
     message.textContent = "loading...";
     try{
@@ -33,6 +63,12 @@ async function loadPlants() {
                 td.textContent = value;
                 tr.appendChild(td);
             }
+            if(isCritical(plant)){
+                const badge = document.createElement("span");
+                badge.textContent = "Critical stock";
+                badge.className = "ml-2 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white";
+                tr.firstChild.appendChild(badge)
+            }
             const actions = document.createElement('td');
             actions.className = 'px-4 py-3 text-right space-x-2';
             actions.innerHTML = `
@@ -40,7 +76,7 @@ async function loadPlants() {
                 <button class="delete bg-yellow-300 px-3 py-1 rounded text-xs">Delete</button>
             `;
             tr.appendChild(actions);
-            tbody.appendChild(tr);
+            tbody.prepend(tr);
         }
 
         if (plants.length > 0) {
@@ -58,6 +94,7 @@ loadPlants();
 
 async function savePlants(e) {
     e.preventDefault();
+    if(!isForm()) return
     const successText = editId ? "plant updated" : "plant added";
     const plant = {
         name: nameInput.value.trim(),
@@ -100,8 +137,8 @@ tbody.addEventListener('click', async (e) => {
         catego.value = plant.category || '';
         exhibition.value = plant.exposition || '';
         watering.value = plant.watering || '';
-        quan.value = plant.quantity || '';
-        uni.value = plant.price || '';
+        quan.value = plant.quantity ?? '';
+        uni.value = plant.price ?? '';
         pic.value = plant.image || '';
         editId = id;
         submit.textContent = 'Save';

@@ -21,22 +21,22 @@
         </nav>
     </header>
     <div class="px-4 py-10 text-white">
-        <form id="plantForm" class="mx-auto max-w-7xl rounded-xl border border-emerald-800 bg-emerald-800 p-6">
+        <form id="plantForm" novalidate class="mx-auto max-w-7xl rounded-xl border border-emerald-800 bg-emerald-800 p-6">
             <h2 class="text-lg font-bold">Add your plant</h2>
             <p class="mb-4 border-b border-emerald-700 pb-4 text-xs text-slate-400">
                 Fill in the details of the plant to add.
             </p>
             <div class="grid gap-4 sm:grid-cols-3">
                 <div class="sm:col-span-2">
-                    <label class="mb-1 block text-xs font-semibold">Plant Name *</label>
+                    <label for="name" class="mb-1 block text-xs font-semibold">Plant Name *</label>
                     <input type="text" id="name" placeholder="Ex: Menth verte" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Scientific Name *</label>
+                    <label for="sci-name" class="mb-1 block text-xs font-semibold">Scientific Name *</label>
                     <input type="text" id="sci-name" placeholder="Ex: Mentha spicata" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Category *</label>
+                    <label for="plt-catego" class="mb-1 block text-xs font-semibold">Category *</label>
                     <select id="plt-catego" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
                         <option value="Plante d'intérieur">Indoor plant</option>
                         <option value="Aromatique">Aromatic (or Herb)</option>
@@ -46,7 +46,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Exhibition *</label>
+                    <label for="exhibition" class="mb-1 block text-xs font-semibold">Exhibition *</label>
                     <select id="exhibition" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
                         <option value="Plein soleil">Full sun</option>
                         <option value="Mi-ombre">Partial shade</option>
@@ -55,13 +55,13 @@
                     </select>
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Picture URL *</label>
+                    <label for="picture" class="mb-1 block text-xs font-semibold">Picture URL *</label>
                     <input type="url" id="picture" required placeholder="https://..." class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
                 </div>
             </div>
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Watering *</label>
+                    <label for="watering" class="mb-1 block text-xs font-semibold">Watering *</label>
                     <select id="watering" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
                         <option value="Faible">Low</option>
                         <option value="Modéré">Moderate</option>
@@ -69,11 +69,11 @@
                     </select>
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Quantity *</label>
+                    <label for="quan" class="mb-1 block text-xs font-semibold">Quantity *</label>
                     <input type="Number" id="quan" placeholder="Ex: 7" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
                 </div>
                 <div>
-                    <label class="mb-1 block text-xs font-semibold">Unit price *</label>
+                    <label for="uni-price" class="mb-1 block text-xs font-semibold">Unit price *</label>
                     <input type="number" id="uni-price" placeholder="Ex: 19 DH" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
                 </div>
             </div>
@@ -84,7 +84,7 @@
             </div>
         </form>
     </div>
-    <p id="message" class="ml-28"></p>
+    <p id="message" class="ml-28 transition-transform duration-300"></p>
     <div id="table" class="hidden mx-auto max-w-7xl overflow-x-auto rounded-xl border border-emerald-800 bg-emerald-800 p-6 px-4 py-10">
         <table id="plantsTable" class="w-full text-left text-sm">
             <thead class="border-b border-emerald-800 text-xs uppercase text-yellow-300">

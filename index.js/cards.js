@@ -1,4 +1,4 @@
-import { initialiser } from "./api.js";
+import { initialiser, isCritical } from "./api.js";
 import { renderPage } from "./pagination.js";
 import { initControls } from "./recherche-filtre.js";
 
@@ -26,7 +26,7 @@ export async function afficherCards(data, page = 1, perPage = 10) {
 
     pageData.forEach((plant) => {
         const card = document.createElement("div");
-        card.className = "bg-emerald-800 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition duration-300 shadow-lg hover:shadow-yellow-300";
+        card.className = "relative bg-emerald-800 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition duration-300 shadow-lg hover:shadow-yellow-300";
         card.innerHTML = `
             <img src="${plant.image}" alt="${plant.name}" class="w-full h-64 object-cover">
             <div class="p-3">
@@ -51,6 +51,12 @@ export async function afficherCards(data, page = 1, perPage = 10) {
                 </div>
             </div>
         `;
+        if(isCritical(plant)){
+            const badge = document.createElement("span");
+            badge.textContent = "Critical stock";
+            badge.className = "ml-2 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white";
+            card.appendChild(badge)
+        }
         container.appendChild(card)
     });
 

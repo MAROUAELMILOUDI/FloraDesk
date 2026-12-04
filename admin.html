@@ -15,71 +15,68 @@
             </a>
             <div class="flex items-center gap-3">
                 <a href="index.html" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white transition">
-                    Back to home page
+                    Acceuil
                 </a>
             </div> 
         </nav>
     </header>
     <div class="px-4 py-10 text-white">
         <form id="plantForm" novalidate class="mx-auto max-w-7xl rounded-xl border border-emerald-800 bg-emerald-800 p-6">
-            <h2 class="text-lg font-bold">Add your plant</h2>
-            <p class="mb-4 border-b border-emerald-700 pb-4 text-xs text-slate-400">
-                Fill in the details of the plant to add.
-            </p>
+            <h2 class="text-lg font-bold">AJout ton plante</h2>
             <div class="grid gap-4 sm:grid-cols-3">
                 <div class="sm:col-span-2">
-                    <label for="name" class="mb-1 block text-xs font-semibold">Plant Name *</label>
+                    <label class="mb-1 block text-xs font-semibold">nom du plante *</label>
                     <input type="text" id="name" placeholder="Ex: Menth verte" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
                 </div>
                 <div>
-                    <label for="sci-name" class="mb-1 block text-xs font-semibold">Scientific Name *</label>
+                    <label class="mb-1 block text-xs font-semibold">Nom scientifique *</label>
                     <input type="text" id="sci-name" placeholder="Ex: Mentha spicata" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none" required/>
                 </div>
                 <div>
-                    <label for="plt-catego" class="mb-1 block text-xs font-semibold">Category *</label>
+                    <label class="mb-1 block text-xs font-semibold">Catégorie *</label>
                     <select id="plt-catego" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
-                        <option value="Plante d'intérieur">Indoor plant</option>
-                        <option value="Aromatique">Aromatic (or Herb)</option>
-                        <option value="Arbre fruitier">Fruit tree</option>
-                        <option value="Succulente">Succulent</option>
-                        <option value="Plante ornementale">Ornamental plant</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                 </div>
                 <div>
-                    <label for="exhibition" class="mb-1 block text-xs font-semibold">Exhibition *</label>
+                    <label class="mb-1 block text-xs font-semibold">Exposition *</label>
                     <select id="exhibition" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
-                        <option value="Plein soleil">Full sun</option>
-                        <option value="Mi-ombre">Partial shade</option>
-                        <option value="Lumière indirecte">Indirect light</option>
-                        <option value="Ombre">Shade</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                        <option value="Ombre">Ombre</option>
                     </select>
                 </div>
                 <div>
-                    <label for="picture" class="mb-1 block text-xs font-semibold">Picture URL *</label>
+                    <label class="mb-1 block text-xs font-semibold">Photo URL *</label>
                     <input type="url" id="picture" required placeholder="https://..." class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
                 </div>
             </div>
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 <div>
-                    <label for="watering" class="mb-1 block text-xs font-semibold">Watering *</label>
+                    <label class="mb-1 block text-xs font-semibold">Arrosage *</label>
                     <select id="watering" required class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm focus:border-yellow-300 focus:outline-none">
-                        <option value="Faible">Low</option>
-                        <option value="Modéré">Moderate</option>
-                        <option value="Fréquent">Frequent</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Modéré">Modéré</option>
+                        <option value="Fréquent">Fréquent</option>
                     </select>
                 </div>
                 <div>
-                    <label for="quan" class="mb-1 block text-xs font-semibold">Quantity *</label>
+                    <label class="mb-1 block text-xs font-semibold">Quantite *</label>
                     <input type="Number" id="quan" placeholder="Ex: 7" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
                 </div>
                 <div>
-                    <label for="uni-price" class="mb-1 block text-xs font-semibold">Unit price *</label>
+                    <label class="mb-1 block text-xs font-semibold">Prix unitaire *</label>
                     <input type="number" id="uni-price" placeholder="Ex: 19 DH" class="w-full rounded-md border border-emerald-700 bg-emerald-900 px-3 py-2 text-sm placeholder-white focus:border-yellow-300 focus:outline-none"/>
                 </div>
             </div>
             <div class="mt-4 flex justify-end border-t border-emerald-700 pt-4">
                 <button type="submit" id="submitBtn" class="rounded-md bg-yellow-300 px-4 py-2 text-sm font-semibold hover:bg-yellow-700">
-                    Add plant
+                    Ajout plante
                 </button>
             </div>
         </form>
@@ -89,8 +86,8 @@
         <table id="plantsTable" class="w-full text-left text-sm">
             <thead class="border-b border-emerald-800 text-xs uppercase text-yellow-300">
                 <tr>
-                    <th class="px-4 py-3 font-semibold">Plant Name</th>
-                    <th class="px-4 py-3 font-semibold">Scientific Name</th>
+                    <th class="px-4 py-3 font-semibold">Nom du plante</th>
+                    <th class="px-4 py-3 font-semibold">Nom scientifique</th>
                     <th class="px-4 py-3 font-semibold text-right">Actions</th>
                 </tr>
             </thead>
@@ -100,10 +97,10 @@
 
     <footer class="mt-10 border-t border-stone-200 bg-white">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-gray-600 sm:flex-row sm:px-6">
-            <p>&copy; 2026 FloraDesk. All rights reserved.</p>
+            <p>2026 FloraDesk.</p>
             <nav class="flex items-center gap-4" aria-label="Footer navigation">
-                <a href="index.html" class="hover:text-emerald-800 transition">Home</a>
-                <a href="admin.html" class="hover:text-emerald-800 transition">Add a plant</a>
+                <a href="index.html" class="hover:text-emerald-800 transition">Acceuil</a>
+                <a href="admin.html" class="hover:text-emerald-800 transition">Ajoute une plante</a>
             </nav>
         </div>
     </footer>

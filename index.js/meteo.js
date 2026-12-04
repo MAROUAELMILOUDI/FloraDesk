@@ -24,10 +24,10 @@ closeBtn.addEventListener("click", close);
 overlay.addEventListener("click", close);
 
 function getAdvice(temp, rain){
-    if(rain > 0) return "Risk of rain: reduce outdoor watering.";
-    if(temp >= 35)  return "Strong heat: watch plant hydration.";
-    if(temp <= 5) return "Cold: protect sensitive plants.";
-    return "Good conditions: normal watering.";
+    if(rain > 0) return "Risque de pluie : réduire l'arrosage extérieur.";
+    if(temp >= 35)  return "Chaleur intense : surveille l’hydratation des plantes.";
+    if(temp <= 5) return "Froid : protège les plantes sensibles.";
+    return "Bonnes conditions : arrosage normal.";
 }
 
 async function searchWeather() {
@@ -44,7 +44,7 @@ async function searchWeather() {
         const geoData = await geoResponse.json();
 
         if (!geoData.results) {
-            throw new Error("City not found.");
+            throw new Error("Ville introuvable.");
         }
 
         const place = geoData.results[0];
@@ -65,16 +65,16 @@ async function searchWeather() {
         
         document.getElementById("weather-city").textContent = cityName;
         document.getElementById("weather-temp").textContent = temp + " °C";
-        document.getElementById("weather-wind").textContent = "Wind: " + wind + " km/h";
-        document.getElementById("weather-rain").textContent = "Rain: " + rain + " mm";
+        document.getElementById("weather-wind").textContent = "Vent: " + wind + " km/h";
+        document.getElementById("weather-rain").textContent = "Plui: " + rain + " mm";
         document.getElementById("weather-advice").textContent = getAdvice(temp, rain);
         result.classList.remove("hidden");
 
     } catch (error) {
-        if (error.message === "City not found.") {
-            weatherErr.textContent = "City not found.";
+        if (error.message === "Ville introuvable.") {
+            weatherErr.textContent = "Ville introuvable.";
         } else {
-            weatherErr.textContent = "Network error, please try again.";
+            weatherErr.textContent = "Network erreur, essayer plustart.";
         }
         weatherErr.classList.remove("hidden");
     }

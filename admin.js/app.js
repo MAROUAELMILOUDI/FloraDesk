@@ -72,8 +72,8 @@ async function loadPlants() {
             const actions = document.createElement('td');
             actions.className = 'px-4 py-3 text-right space-x-2';
             actions.innerHTML = `
-                <button class="edit bg-amber-50 px-3 py-1 rounded text-xs">Edit</button>
-                <button class="delete bg-yellow-300 px-3 py-1 rounded text-xs">Delete</button>
+                <button class="edit bg-amber-50 px-3 py-1 rounded text-xs">Modifier</button>
+                <button class="delete bg-yellow-300 px-3 py-1 rounded text-xs">Supprimer</button>
             `;
             tr.appendChild(actions);
             tbody.prepend(tr);

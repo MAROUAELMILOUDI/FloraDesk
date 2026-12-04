@@ -29,27 +29,13 @@ export async function afficherCards(data, page = 1, perPage = 10) {
         card.className = "relative bg-emerald-800 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition duration-300 shadow-lg hover:shadow-yellow-300";
         card.innerHTML = `
             <img src="${plant.image}" alt="${plant.name}" class="w-full h-64 object-cover">
-            <div class="p-3">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <h3 class="font-bold text-sm text-white">${plant.name}</h3>
-                        <p class="text-gray-400 text-xs italic">${plant.scientificName}</p>
-                    </div>
-                    <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full whitespace-nowrap">${plant.category}</span>
+            <div class="p-4">
+                <h3 class="text-white font-semibold">${plant.name}</h3>
+                <p class="text-gray-400 text-sm italic">${plant.scientificName}</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-white font-semibold">${plant.price} MAD</span>
+                    <span class="text-gray-400 text-sm">${plant.quantity} in stock</span>
                 </div>
-                <p class="text-gray-400 text-xs mt-2 flex items-center gap-3">
-                    <span class="flex items-center gap-1">
-                        <i class="fa-solid fa-sun text-yellow-500"></i> ${plant.exposition} 
-                    </span>
-                    <span class="flex items-center gap-1">
-                        <i class="fa-solid fa-droplet text-blue-500"></i> ${plant.watering}
-                    </span>
-                </p>
-                <div class="flex items-center justify-between mt-3">
-                    <span class="font-bold text-sm text-white">${plant.price} MAD</span>
-                    <span class="text-xs text-gray-400">Stock : ${plant.quantity}</span>
-                </div>
-            </div>
         `;
         if(isCritical(plant)){
             const badge = document.createElement("span");

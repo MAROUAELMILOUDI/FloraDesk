@@ -6,21 +6,21 @@ export function getResults(plants, { search, category, sort }) {
             !term ||
             p.name?.toLowerCase().includes(term) ||
             p.scientificName?.toLowerCase().includes(term);
-        const matchCategory = category === "all" || p.category === category;
+        const matchCategory = category === "tout" || p.category === category;
         return matchSearch && matchCategory;
     });
 
     switch (sort) {
-        case "names-asc":
+        case "nom-asc":
             result.sort((a, b) => a.name.localeCompare(b.name));
             break;
-        case "names-dsc":
+        case "nom-dsc":
             result.sort((a, b) => b.name.localeCompare(a.name));
             break;
-        case "price-esc":
+        case "prix-esc":
             result.sort((a, b) => Number(a.price) - Number(b.price));
             break;
-        case "price-dsc":
+        case "prix-dsc":
             result.sort((a, b) => Number(b.price) - Number(a.price));
             break;
         case "quan-esc":

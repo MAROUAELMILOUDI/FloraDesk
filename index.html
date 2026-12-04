@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>FloraDesk</title>
 </head>
-<body class="bg-amber-50 shadow-black/30 font-serif text-gray-800">
+<body class="bg-amber-100 shadow-black/30 font-serif text-gray-800">
     <header class="bg-white border-b border-stone-200">
         <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 py-3" aria-label="Main navigation">
             <a href="index.html" class="shrink-0">
@@ -16,11 +16,11 @@
             </a>
             <div class="flex items-center gap-3">
                 <a href="admin.html" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white transition">
-                    <span class="hidden sm:inline">Add a plant</span>
+                    <span class="hidden sm:inline">Ajout une plante</span>
                     <span class="sm:hidden">+</span>
                 </a> 
                 <button id="weather-btn" class="shrink-0 bg-emerald-800 hover:bg-green-600 border border-lime-200 text-sm sm:text-base px-3 py-2.5 rounded-lg shadow text-white cursor-pointer active:scale-95 transition">
-                    <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                    Météo
                 </button>
             </div> 
         </nav>
@@ -29,24 +29,21 @@
     <main class="mx-auto w-full flex max-w-8xl flex-col gap-6 px-4 py-6 sm:px-6">
         <section class="w-full">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
-                    <i class="fa-solid fa-leaf text-2xl text-green-700" aria-hidden="true"></i>
+                <div class="bg-white rounded-2xl p-6 flex items-center gap-4 min-h-[120px]">
                     <div>
-                        <p class="text-sm text-gray-500">References</p>
+                        <p class="text-sm text-gray-500">Références</p>
                         <p id="references" class="text-3xl font-bold text-green-700">0</p>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
-                    <i class="fa-solid fa-box text-2xl text-amber-900" aria-hidden="true"></i>
+                <div class="bg-white rounded-2xl p-6 flex items-center gap-4 min-h-[120px]">
                     <div>
-                        <p class="text-sm text-gray-500">Total Quantity</p>
+                        <p class="text-sm text-gray-500">Quantité globale</p>
                         <p id="totalQuantity" class="text-3xl font-bold text-green-700">0</p>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4 min-h-[120px]">
-                    <i class="fa-solid fa-sack-dollar text-2xl text-yellow-600" aria-hidden="true"></i>
+                <div class="bg-white rounded-2xl p-6 flex items-center gap-4 min-h-[120px]">
                     <div>
-                        <p class="text-sm text-gray-500">Total Value</p>
+                        <p class="text-sm text-gray-500">Valeur financière totale</p>
                         <p id="totalValue" class="text-3xl font-bold text-green-700">0 DH</p>
                     </div>
                 </div>
@@ -54,21 +51,22 @@
         </section>
 
         <section class="grid gap-2 sm:grid-cols-[3fr_1fr_1fr]">
-            <input id="search" type="search" placeholder="search a plant..." class="rounded-lg border border-gray-300 px-3 py-4">
+            <input id="search" type="search" placeholder="cherche une plant..." class="rounded-lg border border-gray-300 px-3 py-4">
             <select id="filter-category" class="rounded-lg border border-gray-300 px-3 py-4">
-                <option value="all">All categories</option>
-                <option value="Plante d'intérieur">Indoor plant</option>
-                <option value="Aromatique">Aromatic (or Herb)</option>
-                <option value="Arbre fruitier">Fruit tree</option>
-                <option value="Succulente">Succulent</option>
+                <option value="tout">Tout</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
             </select>
             <select id="sort" class="rounded-lg border border-gray-300 px-3 py-4">
-                <option value="names-asc">Name A → Z</option>
-                <option value="names-dsc">Name Z → A</option>
-                <option value="price-esc">Price: low to high</option>
-                <option value="price-dsc">Price: high to low</option>
-                <option value="quan-esc">Quantity: low to high</option>
-                <option value="quan-dsc">Quantity: high to low</option>
+                <option value="nom-asc">Nom A → Z</option>
+                <option value="nom-dsc">Nom Z → A</option>
+                <option value="prix-esc">Price: croissant</option>
+                <option value="prix-dsc">Price: décroissant</option>
+                <option value="quan-esc">Quantité: croissant</option>
+                <option value="quan-dsc">Quantité: décroissant</option>
             </select>
         </section>
         <section>
@@ -80,11 +78,11 @@
         <div id="meteo-overlay" class="hidden fixed inset-0 z-40 bg-black/60"></div> 
         <aside id="meteo-sidebar" class="fixed right-0 top-0 z-50 flex h-full w-96 max-w-full translate-x-full flex-col border-l border-yellow-300 bg-emerald-800 transition-transform duration-300">
             <div class="flex items-center justify-between p-4 border-b border-white/20">
-                <h2 class="text-lg text-white">Weather</h2>
+                <h2 class="text-lg text-white">Météo</h2>
                 <button class="close-meteo text-2xl text-gray-400 hover:text-white">&times;</button>
             </div>
-            <input type="search" id="city" placeholder="type a city and press Enter..." class="m-4 rounded-lg border border-gray-300 px-3 py-2">
-            <p id="weather-loader" class="hidden mx-4 text-white">Loading...</p>
+            <input type="search" id="city" placeholder="Cherche une ville et click entrer..." class="m-4 rounded-lg border border-gray-300 px-3 py-2">
+            <p id="weather-loader" class="hidden mx-4 text-white">chargement...</p>
             <p id="weather-error" class="hidden mx-4 rounded-lg bg-red-100 px-3 py-2 text-red-800"></p>
             <div id="weather-result" class="hidden bg-white rounded-2xl p-6 shadow-md m-4">
                 <p id="weather-city" class="text-xl font-bold mb-2"></p>
@@ -98,10 +96,10 @@
 
     <footer class="mt-10 border-t border-stone-200 bg-white">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-gray-600 sm:flex-row sm:px-6">
-            <p>&copy; 2026 FloraDesk. All rights reserved.</p>
+            <p>2026 FloraDesk.</p>
             <nav class="flex items-center gap-4" aria-label="Footer navigation">
-                <a href="index.html" class="hover:text-emerald-800 transition">Home</a>
-                <a href="admin.html" class="hover:text-emerald-800 transition">Add a plant</a>
+                <a href="index.html" class="hover:text-emerald-800 transition">Acceuil</a>
+                <a href="admin.html" class="hover:text-emerald-800 transition">Ajoute une plante</a>
             </nav>
         </div>
     </footer>

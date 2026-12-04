@@ -34,12 +34,12 @@ export async function afficherCards(data, page = 1, perPage = 10) {
                 <p class="text-gray-400 text-sm italic">${plant.scientificName}</p>
                 <div class="flex justify-between items-center mt-3">
                     <span class="text-white font-semibold">${plant.price} MAD</span>
-                    <span class="text-gray-400 text-sm">${plant.quantity} in stock</span>
+                    <span class="text-gray-400 text-sm">${plant.quantity} dans le stock</span>
                 </div>
         `;
         if(isCritical(plant)){
             const badge = document.createElement("span");
-            badge.textContent = "Critical stock";
+            badge.textContent = "Stock critique";
             badge.className = "absolute top-2 right-2 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white";
             card.appendChild(badge)
         }

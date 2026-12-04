@@ -65,7 +65,7 @@ async function loadPlants() {
             }
             if(isCritical(plant)){
                 const badge = document.createElement("span");
-                badge.textContent = "Critical stock";
+                badge.textContent = "Stock critique";
                 badge.className = "ml-2 whitespace-nowrap rounded-full bg-red-600 px-2 py-0.5 text-xs text-white";
                 tr.firstChild.appendChild(badge)
             }

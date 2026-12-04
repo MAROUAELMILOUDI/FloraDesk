@@ -25,30 +25,30 @@ const regexUrl = /^$|^https?:\/\/\S+$/;
 
 function isForm(){
     if(!regexName.test(nameInput.value.trim())){
-        message.textContent = "Invalid name (5 to 20 letters)";
+        message.textContent = "Nom invalid (5 à 20 lettres)";
         return false;
     }
     if(!regexName.test(sciName.value.trim())){
-        message.textContent = "Invalid scientific name (5 to 20 letters)";
+        message.textContent = "Nom scientifique invalid (5 à 20 lettres)";
         return false;
     }
     if(!regexNumber.test(quan.value)){
-        message.textContent = "Quantity must be a whole number";
+        message.textContent = "Quantité ne peut pas étre negative";
         return false;
     }
     if(!regexPrice.test(uni.value)){
-        message.textContent = "Invalid price";
+        message.textContent = "Prix invalid";
         return false;
     }
     if(!regexUrl.test(pic.value.trim())){
-        message.textContent = "Invalid image URL (or leave it empty)";
+        message.textContent = "URL image invalid(or leave it empty)";
         return false;
     }
     return true;
 }
 
 async function loadPlants() {
-    message.textContent = "loading...";
+    message.textContent = "chargement...";
     try{
         await initialiser();
         const plants = getPlants();
@@ -95,7 +95,7 @@ loadPlants();
 async function savePlants(e) {
     e.preventDefault();
     if(!isForm()) return
-    const successText = editId ? "plant updated" : "plant added";
+    const successText = editId ? "plante modifié" : "plante ajouter";
     const plant = {
         name: nameInput.value.trim(),
         scientificName: sciName.value.trim(),
@@ -115,7 +115,7 @@ async function savePlants(e) {
         }
         form.reset();
         editId = null;
-        submit.textContent = "Add plant";
+        submit.textContent = "Ajoute une plante";
         await loadPlants();
         message.textContent = successText;
     }
@@ -152,10 +152,10 @@ tbody.addEventListener('click', async (e) => {
             if (id === editId) {
                 editId = null;
                 form.reset();
-                submit.textContent = 'Add plant';
+                submit.textContent = 'Ajouter une plante';
             }
             await loadPlants();
-            message.textContent = 'plant deleted';
+            message.textContent = 'plante supprimer';
         } catch (err) {
             message.textContent = 'Failed to delete: ' + err.message;
         }

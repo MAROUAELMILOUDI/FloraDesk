@@ -9,19 +9,19 @@ const weatherErr = document.getElementById("weather-error");
 const result = document.getElementById("weather-result");
 
 
-function open(){
+function openSidebar(){
     overlay.classList.remove("hidden");
     sideBar.classList.remove("translate-x-full");
 }
 
-function close(){
+function closeSidebar(){
     overlay.classList.add("hidden");
     sideBar.classList.add("translate-x-full");
 }
 
-meteoBtn.addEventListener("click", open);
-closeBtn.addEventListener("click", close);
-overlay.addEventListener("click", close);
+meteoBtn.addEventListener("click", openSidebar);
+closeBtn.addEventListener("click", closeSidebar);
+overlay.addEventListener("click", closeSidebar);
 
 function getAdvice(temp, rain){
     if(rain > 0) return "Risque de pluie : réduire l'arrosage extérieur.";
@@ -66,7 +66,7 @@ async function searchWeather() {
         document.getElementById("weather-city").textContent = cityName;
         document.getElementById("weather-temp").textContent = temp + " °C";
         document.getElementById("weather-wind").textContent = "Vent: " + wind + " km/h";
-        document.getElementById("weather-rain").textContent = "Plui: " + rain + " mm";
+        document.getElementById("weather-rain").textContent = "Pluie: " + rain + " mm";
         document.getElementById("weather-advice").textContent = getAdvice(temp, rain);
         result.classList.remove("hidden");
 
@@ -74,7 +74,7 @@ async function searchWeather() {
         if (error.message === "Ville introuvable.") {
             weatherErr.textContent = "Ville introuvable.";
         } else {
-            weatherErr.textContent = "Network erreur, essayer plustart.";
+            weatherErr.textContent = "Erreur réseau, essayer plus tard.";
         }
         weatherErr.classList.remove("hidden");
     }
@@ -84,4 +84,4 @@ async function searchWeather() {
 
 cityInput.addEventListener("keydown", (e) =>{
     if(e.key === "Enter") searchWeather();
-})
+});

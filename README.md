@@ -23,3 +23,6 @@ HTML, CSS/Tailwind, JavaScript Vanilla, API Open-Meteo
 ## Auteure
 
 Maroua Elmiloudi.
+
+Au dessus, vous pouvez trouver le lien de mon capture d'écran de mon interface:
+https://drive.google.com/file/d/1r_unN33jSXsbdmNol2dkav_OzclBvaDx/view?usp=sharing

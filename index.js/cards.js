@@ -51,7 +51,7 @@ export async function afficherCards(data, page = 1, perPage = 10) {
 
 
 function updateKPIs(plants) {
-    document.getElementById("references").textContent = plants.length;
+    document.getElementById("references").textContent = plants.filter(e => e.quantity >= 1).length;
     document.getElementById("totalQuantity").textContent =
         plants.reduce((sum, p) => sum + Number(p.quantity), 0);
     document.getElementById("totalValue").textContent =

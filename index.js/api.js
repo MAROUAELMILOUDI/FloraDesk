@@ -63,3 +63,5 @@ export function getPlantById(id) {
 export function isCritical(plant){
     return plant.quantity <= 5;
 }
+
+

@@ -3,8 +3,11 @@ import { renderPage } from "./pagination.js";
 import { initControls } from "./recherche-filtre.js";
 
 const plants = await initialiser();
-updateKPIs(plants);
-initControls(plants, afficherCards);
+
+initControls(plants, (results, page) => {
+    updateKPIs(plants);
+    afficherCards(results, page)
+});
 
 
 export async function afficherCards(data, page = 1, perPage = 10) {
@@ -27,6 +30,7 @@ export async function afficherCards(data, page = 1, perPage = 10) {
     pageData.forEach((plant) => {
         const card = document.createElement("div");
         card.className = "relative bg-emerald-800 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition duration-300 shadow-lg hover:shadow-yellow-300";
+        card.dataset.price = plant.price;
         card.innerHTML = `
             <img src="${plant.image}" alt="${plant.name}" class="w-full h-64 object-cover">
             <div class="p-4">
@@ -57,3 +61,5 @@ function updateKPIs(plants) {
     document.getElementById("totalValue").textContent =
         plants.reduce((sum, p) => sum + Number(p.price) * Number(p.quantity), 0) + " DH";
 }
+
+
